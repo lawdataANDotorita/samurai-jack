@@ -479,7 +479,7 @@ about_body = """  <main id="main" class="about">
       <span class="draft reveal d1">Draft text</span>
     </header>
     <article class="prose">
-      <p class="reveal">I'm Shai. I write, I play the piano, and I write code. Somewhere along the way I noticed I had been reading a cartoon as a philosophy for most of my life.</p>
+      <p class="reveal">I'm Shai. I write, I read slowly, I play the piano, and I write code. Somewhere along the way I noticed I had been reading a cartoon as a philosophy for most of my life.</p>
       <p class="reveal">The cartoon is <em>Samurai Jack</em>: a man thrown into a future ruled by an evil he cannot get rid of. Every episode he meets it again, in a new shape. I watched it as a boy for the fights. I watch it now as a description of a life.</p>
       <p class="reveal">Because the evil never leaves. Not in the show, and not here. Greed, certainty, the closed mind, desire, cruelty: a daily supply. The question that stays with me isn't how to defeat it. It's how to keep walking without letting it decide who I am.</p>
       <p class="beat reveal" aria-hidden="true">·</p>
