@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Dojo — Walk On</title>
+  <meta name="description" content="Three games, three trials of the same Wanderer.">
+  <meta name="theme-color" content="#0d0b10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0b10'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c8323c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Oswald:wght@400;600&family=Shojumaru&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="dojo" data-root="">
+  <div data-topbar></div>
+  <main id="main">
+    <section class="intro wrap">
+      <p class="eyebrow reveal">Three trials of the same Wanderer</p>
+      <h1 class="display reveal d1">The Dojo</h1>
+      <p class="lede reveal d2">The one who walks. The one who is hunted. The one who goes mad. Three games, one world, one ending: he walks on.</p>
+    </section>
+    <section class="trials wrap" aria-label="The three games">
+      <article class="trial reveal">
+        <div class="frame"><div class="scene" data-scene="bamboo" data-seed="wandering-blade" data-figure-scale=".8"></div></div>
+        <div class="body">
+          <p class="which">Trial I · the one who walks</p>
+          <h2>The Wandering Blade</h2>
+          <p class="premise-line">Walk five lands as the Wanderer. Slash, block, slow time, and free the caged villagers.</p>
+          <dl><dt>Move</dt><dd><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></dd><dt>Jump</dt><dd><kbd>W</kbd> <kbd>↑</kbd> <kbd>Space</kbd></dd><dt>Slash</dt><dd><kbd>J</kbd> or <kbd>X</kbd></dd><dt>Block</dt><dd><kbd>K</kbd> or <kbd>C</kbd></dd><dt>Focus (slow time)</dt><dd><kbd>Shift</kbd> or <kbd>L</kbd></dd></dl>
+          <p class="ending">“the wanderer walks on”</p>
+          <a class="btn" href="dojo/wandering-blade.html">Play <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> The Wandering Blade</span></a>
+        </div>
+      </article>
+      <article class="trial reveal">
+        <div class="frame"><div class="scene" data-scene="neon" data-seed="hunted-blade" data-figure-scale=".8"></div></div>
+        <div class="body">
+          <p class="which">Trial II · the one who is hunted</p>
+          <h2>The Hunted Blade</h2>
+          <p class="premise-line">Switch sides. Play the hunters, and chase the Wanderer through the same five lands.</p>
+          <dl><dt>Move</dt><dd><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></dd><dt>Jump</dt><dd><kbd>W</kbd> <kbd>↑</kbd> <kbd>Space</kbd></dd><dt>Attack</dt><dd><kbd>J</kbd> or <kbd>X</kbd></dd><dt>Shoot</dt><dd><kbd>K</kbd> or <kbd>C</kbd></dd><dt>Special</dt><dd><kbd>Shift</kbd> or <kbd>L</kbd></dd></dl>
+          <p class="ending">“the Wanderer walks on, unbothered”</p>
+          <a class="btn" href="dojo/hunted-blade.html">Play <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> The Hunted Blade</span></a>
+        </div>
+      </article>
+      <article class="trial mad reveal">
+        <div class="frame"><div class="scene" data-scene="canyon" data-seed="hunted-blade-mad" data-figure-scale=".8"></div></div>
+        <div class="body">
+          <p class="which">Trial III · the one who goes mad</p>
+          <h2>The Hunted Blade: MAD Edition</h2>
+          <p class="premise-line">The same hunt, but the rules keep changing under your feet. Comic chaos.</p>
+          <dl><dt>Move</dt><dd><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></dd><dt>Jump</dt><dd><kbd>W</kbd> <kbd>↑</kbd> <kbd>Space</kbd></dd><dt>Attack</dt><dd><kbd>J</kbd> or <kbd>X</kbd></dd><dt>Shoot</dt><dd><kbd>K</kbd> or <kbd>C</kbd></dd><dt>Special</dt><dd><kbd>Shift</kbd> or <kbd>L</kbd></dd></dl>
+          <p class="ending">“the Wanderer walks on, sipping tea”</p>
+          <a class="btn" href="dojo/hunted-blade-mad.html">Play <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> The Hunted Blade: MAD Edition</span></a>
+        </div>
+      </article>
+    </section>
+  </main>
+  <div data-footbar></div>
+  <script src="js/scene.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

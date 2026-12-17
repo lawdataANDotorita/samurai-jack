@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>The Hunted Blade: MAD EDITION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shojumaru&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="gameCanvas"></canvas>
+  </main>
+  <div id="touch-controls" class="hidden">
+    <div class="pad pad-left">
+      <button data-key="left" aria-label="Move left">◀</button>
+      <button data-key="right" aria-label="Move right">▶</button>
+    </div>
+    <div class="pad pad-right">
+      <button data-key="special" class="small" aria-label="Special">✦</button>
+      <button data-key="shoot" class="small" aria-label="Shoot">➹</button>
+      <button data-key="jump" aria-label="Jump">▲</button>
+      <button data-key="attack" class="primary" aria-label="Attack">⚔</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

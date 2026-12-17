@@ -1,0 +1,88 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #08070a;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  color: #f3e6c8;
+}
+
+#stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas {
+  display: block;
+  background: #000;
+  image-rendering: auto;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+}
+
+.hidden { display: none !important; }
+
+#touch-controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.pad {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  pointer-events: auto;
+}
+
+#touch-controls button {
+  width: 64px;
+  height: 64px;
+  font-size: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(243, 230, 200, 0.35);
+  background: rgba(20, 16, 24, 0.45);
+  color: #f3e6c8;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#touch-controls button.small {
+  width: 60px;
+  height: 60px;
+  font-size: 22px;
+}
+
+#touch-controls button.primary {
+  width: 78px;
+  height: 78px;
+  font-size: 30px;
+  background: rgba(200, 50, 60, 0.55);
+  border-color: rgba(255, 210, 200, 0.5);
+}
+
+#touch-controls button:active,
+#touch-controls button.on {
+  background: rgba(243, 230, 200, 0.35);
+}
