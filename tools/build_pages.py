@@ -347,7 +347,7 @@ for c in CH:
 way_body = f"""  <main id="main">
     <section class="intro wrap">
       <p class="eyebrow reveal">A manifesto in seven episodes</p>
-      <h1 class="display reveal d1">The Way</h1>
+      <h1 class="display reveal d1">Chau Amigo</h1>
       <p class="lede reveal d2">Not rules. Encounters. Each chapter meets one face of Aku, and the choice the Wanderer makes in front of it. It ends with the fall and the return, which is the heart of the whole thing. Read in order, or don't.</p>
     </section>
 
