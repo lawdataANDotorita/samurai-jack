@@ -223,7 +223,7 @@ The bamboo, the canyon, the city, the marsh, the ash: all of them behind him now
 
 Far off, the smoke of a village. There will be a new face of Aku there. There always is.
 
-He tightens his sash and walks toward it.""",
+He tightens his sash and walks toward it, not hurrying.""",
          face_text="""
 Aku is still here. That is the ending. Not a twist: the premise.
 
