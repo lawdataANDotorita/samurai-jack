@@ -130,7 +130,7 @@ Learning, even after fifty years. Saying <em>I did not know that</em> out loud, 
 
 It costs pride, and pride is expensive to lose, because we paid so much for it.
 
-The Wanderer thanks the old man and asks his name. It is a name he will remember longer than the marsh.""",
+The Wanderer thanks the old man, asks his name, and stays for tea. It is a name he will remember longer than the marsh.""",
          carry="Every road can still teach you. Let it."),
     dict(n="IV", slug="04-desire", title="Desire", face="Being pulled", choice="Seeing it without being dragged", scene="bamboo",
          essence="See the current. Don't become it.",
