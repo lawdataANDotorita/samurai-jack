@@ -204,7 +204,7 @@ It is the most dangerous chapter, because nothing happens in it. Days pass. Then
          choice_text="""
 Sobering up. Returning without force.
 
-Not a heroic leap. Not a montage. He stands because standing is the next thing. He walks because his feet are already pointing somewhere.
+Not a heroic leap. Not a montage. He stands because standing is the next thing, and this moment owes no one. He walks because his feet are already pointing somewhere.
 
 ·
 
