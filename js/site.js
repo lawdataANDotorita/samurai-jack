@@ -220,19 +220,13 @@
     }
   }
 
-  /* ---------- the hidden die: once per visit a die is rolled; on a 6, Aku has a question ----------
+  /* ---------- the hidden die: every page load rolls a die; on a 6, Aku has a question ----------
      Force a roll for testing with ?die=6 (or ?die=1 for any other face). */
   (() => {
     const forced = new URLSearchParams(location.search).get('die');
     let face;
     if (forced && /^[1-6]$/.test(forced)) face = Number(forced);
-    else {
-      try { if (sessionStorage.getItem('walkon-die')) return; } catch (_) { /* storage off: roll anyway */ }
-      const r = new Uint32Array(1);
-      (window.crypto || {}).getRandomValues ? crypto.getRandomValues(r) : (r[0] = Math.random() * 4294967296);
-      face = 1 + (r[0] % 6);
-      try { sessionStorage.setItem('walkon-die', String(face)); } catch (_) {}
-    }
+    else face = 1 + Math.floor(Math.random() * 6);
     if (face !== 6) return;
 
     const DIE = `<svg class="secret-die sticker" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="8" fill="#fff" stroke="#141414" stroke-width="2.6"/>` +
