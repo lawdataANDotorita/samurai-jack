@@ -219,4 +219,79 @@
       });
     }
   }
+
+  /* ---------- the hidden die: once per visit a die is rolled; on a 6, Aku has a question ----------
+     Force a roll for testing with ?die=6 (or ?die=1 for any other face). */
+  (() => {
+    const forced = new URLSearchParams(location.search).get('die');
+    let face;
+    if (forced && /^[1-6]$/.test(forced)) face = Number(forced);
+    else {
+      try { if (sessionStorage.getItem('walkon-die')) return; } catch (_) { /* storage off: roll anyway */ }
+      const r = new Uint32Array(1);
+      (window.crypto || {}).getRandomValues ? crypto.getRandomValues(r) : (r[0] = Math.random() * 4294967296);
+      face = 1 + (r[0] % 6);
+      try { sessionStorage.setItem('walkon-die', String(face)); } catch (_) {}
+    }
+    if (face !== 6) return;
+
+    const DIE = `<svg class="secret-die sticker" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="8" fill="#fff" stroke="#141414" stroke-width="2.6"/>` +
+      [[16, 15], [16, 24], [16, 33], [32, 15], [32, 24], [32, 33]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#c8323c" stroke="#141414" stroke-width="1.4"/>`).join('') + `</svg>`;
+    const box = document.createElement('div');
+    box.className = 'secret field-yellow';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-labelledby', 'secret-title');
+    box.innerHTML =
+      `<div class="secret-card" data-phase="ask">${DIE}` +
+      `<p class="eyebrow">one question</p>` +
+      `<h2 id="secret-title" class="display">do you have something to say to me?</h2>` +
+      `<form class="secret-form"><label class="sr-only" for="secret-answer">Your answer</label>` +
+      `<input id="secret-answer" type="text" autocomplete="off" maxlength="200" placeholder="Say it…">` +
+      `<button class="btn" type="submit">Say it <span class="arrow" aria-hidden="true">→</span></button></form></div>`;
+    document.body.appendChild(box);
+    document.documentElement.classList.add('secret-open');
+    const card = box.querySelector('.secret-card');
+    const input = box.querySelector('#secret-answer');
+    setTimeout(() => input.focus(), 60);
+
+    let timer = null;
+    const close = () => {
+      clearInterval(timer);
+      box.remove();
+      document.documentElement.classList.remove('secret-open');
+    };
+    box.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+    // whatever the answer, the verdict is the same
+    box.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault();
+      card.dataset.phase = 'verdict';
+      card.innerHTML = `${DIE}<p class="eyebrow">aku has heard you</p>` +
+        `<h2 id="secret-title" class="display">in that case, you deserve the worst fate, straight from aku's hands.</h2>` +
+        `<p class="secret-count label" aria-live="polite">the match begins in <b>5</b></p>`;
+      const b = card.querySelector('b');
+      let n = 5;
+      timer = setInterval(() => {
+        n -= 1;
+        if (n > 0) { b.textContent = String(n); return; }
+        clearInterval(timer);
+        play();
+      }, 1000);
+    });
+
+    function play() {
+      box.classList.add('playing');
+      box.innerHTML =
+        `<div class="secret-top"><p class="eyebrow">the wanderer vs aku · first to 3</p>` +
+        `<button class="btn ghost" type="button" data-secret-close>Leave <span aria-hidden="true">×</span></button></div>` +
+        `<div class="secret-stage"><iframe src="${root}games/void-pong/index.html?autostart" title="Pong: the Wanderer against Aku, first to 3" allow="autoplay; fullscreen"></iframe></div>` +
+        `<p class="secret-help label">W / S or ↑ / ↓ · mouse · drag on a phone · P to pause</p>` +
+        `<p class="secret-turn label">turn your phone sideways for a bigger court</p>`;
+      box.querySelector('[data-secret-close]').addEventListener('click', close);
+      const frame = box.querySelector('iframe');
+      frame.addEventListener('load', () => { try { frame.contentWindow.focus(); } catch (_) {} });
+      box.querySelector('.secret-stage').addEventListener('pointerdown', () => { try { frame.contentWindow.focus(); } catch (_) {} });
+    }
+  })();
 })();
