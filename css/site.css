@@ -354,3 +354,46 @@ kbd { font: 700 .72rem/1 var(--f-mono); border: 1.5px solid var(--ink); border-b
   .reveal { opacity: 1; transform: none; }
   .pause { display: none; }
 }
+
+/* ---------- the hidden die and Aku's question ---------- */
+.secret-open, .secret-open body { overflow: hidden; }
+.secret {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: var(--md);
+  background: var(--field); animation: secret-in var(--t-enter);
+}
+@keyframes secret-in { from { opacity: 0; } }
+.secret-card {
+  position: relative; width: min(100%, 520px); padding: clamp(24px, 5vw, 40px); background: var(--paper);
+  border: 2.5px solid var(--ink); box-shadow: 4px 6px 0 var(--ink); transform: rotate(-1deg);
+  animation: secret-drop 400ms ease-out;
+}
+@keyframes secret-drop { from { opacity: 0; transform: translateY(18px) rotate(-1deg); } }
+.secret-card .display { font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem); }
+.secret-card[data-phase="verdict"] .display { font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.7rem); }
+.secret-die { position: absolute; top: -26px; right: -18px; width: 58px; height: 58px; transform: rotate(14deg); }
+.secret-form { display: flex; flex-wrap: wrap; gap: var(--sm); margin-top: var(--lg); }
+.secret-form input {
+  flex: 1 1 220px; min-width: 0; height: 44px; padding: 0 12px; font: 400 var(--fs-ui-s)/1 var(--f-ui); color: var(--ink);
+  background: var(--paper); border: 1.5px solid var(--control); border-bottom: 3px solid var(--outline); border-radius: var(--r-sm);
+}
+.secret-form input::placeholder { color: var(--text-3); }
+.secret-form input:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.secret-form .btn { height: 44px; }
+.secret-count { margin: var(--lg) 0 0; display: flex; align-items: center; gap: .7rem; }
+.secret-count b {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border: 2.5px solid var(--ink); border-radius: var(--r-full);
+  background: var(--field-red); color: var(--on-dark); font: 900 1.4rem/1 var(--f-display); animation: secret-tick 1s ease-out infinite;
+}
+@keyframes secret-tick { 0% { transform: scale(1.18); } 30% { transform: scale(1); } }
+.secret.playing { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.secret-top { width: min(100%, calc((100svh - 150px) * 16 / 9)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.secret-top .eyebrow { margin: 0; }
+.secret-top .eyebrow::before { background: var(--field-red); }
+.secret-stage {
+  position: relative; width: min(100%, calc((100svh - 150px) * 16 / 9)); aspect-ratio: 16 / 9; background: #0c0b10;
+  border: 2.5px solid var(--ink); box-shadow: 4px 6px 0 var(--ink);
+}
+.secret-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.secret-help, .secret-turn { margin: 0; text-align: center; font-size: var(--fs-mono); }
+.secret-turn { display: none; }
+@media (orientation: portrait) and (max-width: 700px) { .secret-turn { display: block; } .secret-help { display: none; } }

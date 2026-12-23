@@ -1,0 +1,41 @@
+/* The Wanderer vs Aku: a Pong court framed in the Playful Visual Essay style. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --ink: #141414; --paper: #ffffff; --yellow: #fbce51; --orange: #e58e31; --text-2: #6f6f6f;
+  --f-display: 'Fraunces', Georgia, serif; --f-read: 'Source Serif 4', Georgia, serif;
+  --f-mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+html, body { width: 100%; height: 100%; background: #0c0b10; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+body { font-family: var(--f-mono); color: var(--paper); }
+#stage { display: flex; align-items: center; justify-content: center; width: 100vw; height: 100vh; }
+canvas { display: block; background: #0c0b10; cursor: none; }
+.hidden { display: none !important; }
+
+.hud { position: fixed; right: 10px; bottom: 10px; display: flex; gap: 8px; }
+.chip {
+  font: 700 12px/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase;
+  height: 28px; padding: 6px 10px; border: 1.5px solid var(--paper); border-radius: 9999px;
+  background: transparent; color: var(--paper); cursor: pointer; opacity: .55; transition: opacity 150ms ease-out;
+}
+.chip:hover, .chip:focus-visible { opacity: 1; outline: none; }
+
+.end { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(12, 11, 16, .72); padding: 16px; }
+.card {
+  width: min(100%, 460px); background: var(--paper); color: var(--ink); padding: clamp(18px, 4vw, 32px);
+  border: 2.5px solid var(--ink); box-shadow: 4px 6px 0 var(--yellow); transform: rotate(-1deg);
+  animation: drop 300ms ease-out;
+}
+@keyframes drop { from { opacity: 0; transform: translateY(14px) rotate(-1deg); } }
+.eyebrow { font: 700 14px/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; display: flex; align-items: center; gap: .6rem; margin-bottom: 14px; }
+.eyebrow::before { content: ''; width: 12px; height: 12px; background: var(--yellow); border: 1.5px solid var(--ink); flex: none; }
+.display { font-family: var(--f-display); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; text-transform: lowercase; font-size: clamp(28px, 5vw, 44px); font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+.read { font-family: var(--f-read); font-size: 18px; line-height: 1.5; margin: 12px 0 20px; color: var(--ink); }
+.btn {
+  display: inline-flex; align-items: center; gap: .6rem; padding: 10px 12px; border: 0; border-radius: 4px; cursor: pointer;
+  background: var(--ink); color: var(--paper); font: 700 14px/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase;
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+.btn:hover, .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 3px 0 var(--yellow); outline: none; }
+.btn .arrow { transition: transform 150ms ease-out; }
+.btn:hover .arrow { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } }
