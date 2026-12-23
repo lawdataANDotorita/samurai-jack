@@ -239,7 +239,7 @@
     box.innerHTML =
       `<div class="secret-card" data-phase="ask">${DIE}` +
       `<p class="eyebrow">one question</p>` +
-      `<h2 id="secret-title" class="display">do you have something to say to me?</h2>` +
+      `<h2 id="secret-title" class="display">do you have something to say to the great great aku ?</h2>` +
       `<form class="secret-form"><label class="sr-only" for="secret-answer">Your answer</label>` +
       `<input id="secret-answer" type="text" autocomplete="off" maxlength="200" placeholder="Say it…">` +
       `<button class="btn" type="submit">Say it <span class="arrow" aria-hidden="true">→</span></button></form></div>`;
