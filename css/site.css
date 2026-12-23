@@ -179,7 +179,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .hub-head { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(2.5rem, 7vh, 5rem) 0 clamp(3rem, 8vh, 5rem); }
 @media (max-width: 820px) { .hub-head { grid-template-columns: 1fr; } }
 .hub-head h1 { font-size: var(--fs-mega); line-height: .92; }
-.hub-head .label { margin: 1.2rem 0 0; color: var(--text-2); }
+.hub-head p.label { margin: 1.2rem 0 0; color: var(--text-2); }
 .home-line { margin: 2rem 0 0; font-family: var(--f-read); font-size: clamp(1.25rem, 1.1rem + .6vw, 1.6rem); line-height: 1.35; max-width: 22ch; }
 .home-line em { font-style: normal; font-weight: 700; background: linear-gradient(transparent 60%, var(--field-yellow) 60%); }
 .hub-head .tile-thumb { max-width: 560px; width: 100%; justify-self: end; }
@@ -206,14 +206,15 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .doors-wrap .eyebrow { margin-bottom: var(--lg); }
 
 /* ---------- hub pages (The Way, Dojo) ---------- */
-.intro { padding: clamp(3rem, 9vh, 5.5rem) 0 clamp(2rem, 5vh, 3rem); max-width: 46rem; }
+.intro { padding: clamp(3rem, 9vh, 5.5rem) 0 clamp(2rem, 5vh, 3rem); }
+.intro > * { max-width: 46rem; }
 .intro h1 { font-size: var(--fs-mega); line-height: .95; }
 .intro .lede { margin: 1.4rem 0 0; max-width: 36rem; }
 .hub-grid { padding-bottom: clamp(4rem, 10vh, 6rem); }
 
 .ways-table { padding: 0 0 clamp(4rem, 10vh, 7rem); }
 .ways-table ol { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
-.ways-table li a { display: grid; grid-template-columns: 4.5rem 1fr 1.2fr auto; gap: 1rem; align-items: baseline; padding: 1rem .25rem; border-bottom: 1px solid var(--outline); text-decoration: none; transition: background var(--t-state); }
+.ways-table li a { display: grid; grid-template-columns: 4.5rem minmax(10rem, 16rem) 1fr auto; gap: 1rem; align-items: baseline; padding: 1rem .25rem; border-bottom: 1px solid var(--outline); text-decoration: none; transition: background var(--t-state); }
 .ways-table li a:hover { background: var(--cream); }
 .ways-table .n { font: 700 var(--fs-label)/1 var(--f-mono); }
 .ways-table .t { font-family: var(--f-display); font-weight: 900; font-size: 1.35rem; letter-spacing: -0.02em; text-transform: lowercase; }
@@ -295,7 +296,7 @@ body.story-page { background: var(--cream); }
 
 /* ---------- Dojo ---------- */
 .trial { display: flex; flex-direction: column; min-width: 0; }
-.trial .which { margin: 0 0 10px; }
+.trial:not(:hover):not(:focus-within) .scene * { animation-play-state: paused; }
 .trial h2 { font-size: var(--fs-tile); margin: 16px 0 6px; }
 .trial .premise-line { margin: 0; color: var(--text-2); }
 .trial dl { margin: 1rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4rem .9rem; font: 400 var(--fs-mono)/1.6 var(--f-mono); border-top: 1px solid var(--outline); padding-top: 1rem; }
@@ -311,7 +312,7 @@ kbd { font: 700 .72rem/1 var(--f-mono); border: 1.5px solid var(--ink); border-b
 /* ---------- game page ---------- */
 .game-page { background: var(--paper); }
 .game-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 0; }
-.game-top a { text-decoration: none; font: 700 var(--fs-label)/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; }
+.game-top a { white-space: nowrap; text-decoration: none; font: 700 var(--fs-label)/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; }
 .game-top a:hover { text-decoration: underline 2px; text-underline-offset: 4px; }
 .game-top h1 { font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem); text-align: center; }
 .game-band { padding: clamp(1rem, 3vw, 2rem) 0; border-block: 1.5px solid var(--ink); }

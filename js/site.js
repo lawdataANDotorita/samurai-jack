@@ -14,7 +14,7 @@
     dojo: `<svg class="sticker" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 19.1 18.6 4.6l.9 1.1L6.4 20.2z" fill="#ffffff" ${S.replace('fill="none" ', '')}/><path d="M4.1 15.6l4.6 4.3M2.9 21.4l3-2.9" ${S} stroke-width="2.6"/><circle cx="6.6" cy="17.6" r="1.1" fill="#c8323c" stroke="none"/></svg>`,
     about: `<svg class="sticker" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21.4c.1-4.6 2-7.1 5-7.1s5 2.6 5.1 7.1z" fill="#3d43f1" ${S.replace('fill="none" ', '')}/><path d="M7.6 16.7c2.8 1 5.9 1 8.8-.1" stroke="#c8323c" stroke-width="2.2" fill="none"/><circle cx="12" cy="8.4" r="3.9" fill="#eec9a0" ${S.replace('fill="none" ', '')}/></svg>`,
   };
-  const MARK = `<svg class="brand-mark sticker" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2c7.3-.2 12.9 5.5 12.8 12.6-.1 7.2-5.7 12.9-12.9 12.9S3.1 23.2 3.2 15.9C3.3 8.9 8.8 3.4 16 3.2z" fill="#c8323c" stroke="#141414" stroke-width="2.4"/><path d="M9 19.4c2.4-1.5 4.6-2 7-1.6 2.3.4 4.4 1.4 7 1.3" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/></svg>`;
+  const MARK = `<svg class="brand-mark sticker" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2c7.3-.2 12.9 5.5 12.8 12.6-.1 7.2-5.7 12.9-12.9 12.9S3.1 23.2 3.2 15.9C3.3 8.9 8.8 3.4 16 3.2z" fill="#c8323c" stroke="#141414" stroke-width="2.4"/><path d="M4.6 20.6c3.8-.5 7.7-.4 11.5-.2 3.9.2 7.6.1 11.3-.4" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/><path d="M5.4 20.8c1.6 4 5.6 7 10.6 7s9-3 10.6-7.2z" fill="#141414"/></svg>`;
   const STATIONS = [
     ['home', 'index.html', 'Home'],
     ['way', 'the-way.html', 'The Way'],
