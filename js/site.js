@@ -1,4 +1,4 @@
-/* Walk On — site behaviour: shared bars, scenes, reveals, the road, wind, game frames. */
+/* Walk On — site behaviour: shared bars, scenes, reveals, story stage, pause, wind, game frames. */
 (() => {
   'use strict';
   const body = document.body;
@@ -6,7 +6,15 @@
   const page = body.dataset.page || '';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- shared top bar (the upper letterbox) and footer ---------- */
+  /* ---------- shared top bar and footer, with hand-drawn stickers ---------- */
+  const S = 'fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  const ICONS = {
+    home: `<svg class="sticker" viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="9" r="4.6" fill="#fbce51" ${S.replace('fill="none" ', '')}/><path d="M2.5 19.5c3.2-4.4 6-6.1 9.1-5.6 2.7.4 5.2 2.6 9.9 5.4z" fill="#91c267" ${S.replace('fill="none" ', '')}/></svg>`,
+    way: `<svg class="sticker" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 21.5c-.3-3.6 2.9-5 5.6-6.4 2.6-1.4 2.9-3.6.7-5.2-2-1.4-2.2-3.4.6-5.4" ${S} stroke-width="5.2"/><path d="M6.5 21.5c-.3-3.6 2.9-5 5.6-6.4 2.6-1.4 2.9-3.6.7-5.2-2-1.4-2.2-3.4.6-5.4" fill="none" stroke="#e58e31" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+    dojo: `<svg class="sticker" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 19.1 18.6 4.6l.9 1.1L6.4 20.2z" fill="#ffffff" ${S.replace('fill="none" ', '')}/><path d="M4.1 15.6l4.6 4.3M2.9 21.4l3-2.9" ${S} stroke-width="2.6"/><circle cx="6.6" cy="17.6" r="1.1" fill="#c8323c" stroke="none"/></svg>`,
+    about: `<svg class="sticker" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21.4c.1-4.6 2-7.1 5-7.1s5 2.6 5.1 7.1z" fill="#3d43f1" ${S.replace('fill="none" ', '')}/><path d="M7.6 16.7c2.8 1 5.9 1 8.8-.1" stroke="#c8323c" stroke-width="2.2" fill="none"/><circle cx="12" cy="8.4" r="3.9" fill="#eec9a0" ${S.replace('fill="none" ', '')}/></svg>`,
+  };
+  const MARK = `<svg class="brand-mark sticker" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2c7.3-.2 12.9 5.5 12.8 12.6-.1 7.2-5.7 12.9-12.9 12.9S3.1 23.2 3.2 15.9C3.3 8.9 8.8 3.4 16 3.2z" fill="#c8323c" stroke="#141414" stroke-width="2.4"/><path d="M4.6 20.6c3.8-.5 7.7-.4 11.5-.2 3.9.2 7.6.1 11.3-.4" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/><path d="M5.4 20.8c1.6 4 5.6 7 10.6 7s9-3 10.6-7.2z" fill="#141414"/></svg>`;
   const STATIONS = [
     ['home', 'index.html', 'Home'],
     ['way', 'the-way.html', 'The Way'],
@@ -17,19 +25,20 @@
   if (top) {
     top.outerHTML =
       `<a class="skip" href="#main">Skip to content</a>` +
-      `<header class="topbar"><a class="brand" href="${root}index.html" aria-label="Walk On, home">` +
-      `<span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Walk On</span></a>` +
+      `<header class="topbar"><div class="topbar-in wrap"><a class="brand" href="${root}index.html" aria-label="Walk On, home">` +
+      `${MARK}<span class="brand-text">Walk On</span></a>` +
       `<nav aria-label="Stations on the road"><ol class="stations">` +
       STATIONS.map(([k, href, label]) =>
-        `<li><a href="${root}${href}"${k === page ? ' aria-current="page"' : ''}>${label}</a></li>`).join('') +
-      `</ol></nav></header>`;
+        `<li><a href="${root}${href}"${k === page ? ' aria-current="page"' : ''}>${ICONS[k]}<span>${label}</span></a></li>`).join('') +
+      `</ol></nav></div></header>`;
   }
   const foot = document.querySelector('[data-footbar]');
   if (foot) {
+    const walker = MARK.replace('brand-mark ', '');
     foot.outerHTML =
-      `<footer class="footbar"><span class="walks">…and the Wanderer walks on.</span>` +
-      `<nav aria-label="Footer">` + STATIONS.map(([, href, label]) => `<a href="${root}${href}">${label}</a>`).join('') +
-      `</nav><span>An original world · made by Shai</span></footer>`;
+      `<footer class="footbar"><div class="footbar-in wrap"><p class="walks">${walker}<span>…and the Wanderer walks on.</span></p>` +
+      `<div><h2>Stations</h2><nav aria-label="Footer">` + STATIONS.map(([, href, label]) => `<a href="${root}${href}">${label}</a>`).join('') +
+      `</nav></div><p class="credit">An original world · made by Shai</p></div></footer>`;
   }
 
   /* ---------- scenes ---------- */
@@ -48,10 +57,37 @@
       entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); }
       });
-    }, { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: .12, rootMargin: '0px 0px -4% 0px' });
     document.querySelectorAll('.reveal, .cut').forEach(el => revealIO.observe(el));
   } else {
     document.querySelectorAll('.reveal, .cut').forEach(el => el.classList.add('in'));
+  }
+
+  /* ---------- pause buttons for moving pictures ---------- */
+  document.querySelectorAll('[data-pause]').forEach(btn => {
+    const box = btn.parentElement;
+    const label = btn.querySelector('.label');
+    btn.addEventListener('click', () => {
+      const held = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(held));
+      if (label) label.textContent = held ? 'Play' : 'Pause';
+      box.querySelectorAll('.scene').forEach(sc => sc.classList.toggle('held', held));
+    });
+  });
+
+  /* ---------- story stage: the picture changes as each part of the text reaches the middle ---------- */
+  const stageField = document.querySelector('.stage-field');
+  const steps = [...document.querySelectorAll('[data-step]')];
+  if (stageField && steps.length && 'IntersectionObserver' in window) {
+    const stepName = document.querySelector('.step-name');
+    const stepIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        stageField.dataset.step = e.target.dataset.step;
+        if (stepName) stepName.textContent = e.target.dataset.stepName || '';
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    steps.forEach(el => stepIO.observe(el));
   }
 
   /* ---------- The Way: the road of panels ---------- */

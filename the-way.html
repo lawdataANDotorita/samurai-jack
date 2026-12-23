@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Way — Walk On</title>
   <meta name="description" content="A manifesto in seven episodes: each one face of Aku, and the choice in front of it.">
-  <meta name="theme-color" content="#0d0b10">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0b10'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c8323c'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fbce51'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23c8323c' stroke='%23141414' stroke-width='2.5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Oswald:wght@400;600&family=Shojumaru&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700..900;1,9..144,900&family=IBM+Plex+Mono:wght@400;700&family=Public+Sans:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add('js')</script>
@@ -17,96 +17,76 @@
 <body data-page="way" data-root="">
   <div data-topbar></div>
   <main id="main">
-    <section class="intro wrap">
+    <section class="intro wrap field-yellow">
       <p class="eyebrow reveal">A manifesto in seven episodes</p>
       <h1 class="display reveal d1">The Way</h1>
       <p class="lede reveal d2">Not rules. Encounters. Each chapter meets one face of Aku, and the choice the Wanderer makes in front of it. It ends with the fall and the return, which is the heart of the whole thing. Read in order, or don't.</p>
     </section>
 
-    <div class="road-controls">
-      <p class="road-hint">Drag, scroll or use the arrows</p>
-      <button type="button" data-road="prev" aria-label="Previous chapter">←</button>
-      <button type="button" data-road="next" aria-label="Next chapter">→</button>
-    </div>
-    <section class="road-wrap" aria-label="The chapters, laid out as a road">
-      <div class="road-strip" tabindex="0" aria-label="Chapters. Use left and right arrow keys to walk the road.">
-        <a class="panel" href="way/01-greed.html" data-num="I">
-          <div class="frame"><div class="scene" data-scene="canyon" data-particles="off" data-figure-scale=".75"></div></div>
-          <div class="info">
-            <div class="num" aria-hidden="true">I</div>
-            <h3>Greed</h3>
-            <p class="face">Wanting more</p>
-            <p class="essence">The hand that stays open.</p>
-          </div>
+    <section class="hub-grid wrap" aria-label="The chapters">
+      <div class="grid">
+        <a class="tile reveal" href="way/01-greed.html">
+          <div class="tile-meta"><span class="tag">#I</span><span class="label">Canyon of Old Bones</span></div>
+          <div class="tile-thumb field-box field-mustard"><div class="pic" style="--tilt:-1.5deg"><div class="scene" data-scene="canyon" data-particles="off" data-figure-scale=".75"></div></div></div>
+          <h2 class="tile-title">Greed</h2>
+          <p class="tile-sum">The hand that stays open.</p>
+          <p class="tile-face">Wanting more</p>
         </a>
-        <a class="panel" href="way/02-fanaticism.html" data-num="II">
-          <div class="frame"><div class="scene" data-scene="neon" data-particles="off" data-figure-scale=".75"></div></div>
-          <div class="info">
-            <div class="num" aria-hidden="true">II</div>
-            <h3>Fanaticism</h3>
-            <p class="face">Certainty that kills</p>
-            <p class="essence">Doubt is room for the truth.</p>
-          </div>
+        <a class="tile reveal" href="way/02-fanaticism.html">
+          <div class="tile-meta"><span class="tag">#II</span><span class="label">The Neon Hive</span></div>
+          <div class="tile-thumb field-box field-blue"><div class="pic" style="--tilt:1.2deg"><div class="scene" data-scene="neon" data-particles="off" data-figure-scale=".75"></div></div></div>
+          <h2 class="tile-title">Fanaticism</h2>
+          <p class="tile-sum">Doubt is room for the truth.</p>
+          <p class="tile-face">Certainty that kills</p>
         </a>
-        <a class="panel" href="way/03-ignorance.html" data-num="III">
-          <div class="frame"><div class="scene" data-scene="marsh" data-particles="off" data-figure-scale=".75"></div></div>
-          <div class="info">
-            <div class="num" aria-hidden="true">III</div>
-            <h3>Ignorance</h3>
-            <p class="face">The closed mind</p>
-            <p class="essence">Fifty years on the road, and still a student.</p>
-          </div>
+        <a class="tile reveal" href="way/03-ignorance.html">
+          <div class="tile-meta"><span class="tag">#III</span><span class="label">Marsh of Whispers</span></div>
+          <div class="tile-thumb field-box field-green"><div class="pic" style="--tilt:-0.8deg"><div class="scene" data-scene="marsh" data-particles="off" data-figure-scale=".75"></div></div></div>
+          <h2 class="tile-title">Ignorance</h2>
+          <p class="tile-sum">Fifty years on the road, and still a student.</p>
+          <p class="tile-face">The closed mind</p>
         </a>
-        <a class="panel" href="way/04-desire.html" data-num="IV">
-          <div class="frame"><div class="scene" data-scene="bamboo" data-particles="off" data-figure-scale=".75"></div></div>
-          <div class="info">
-            <div class="num" aria-hidden="true">IV</div>
-            <h3>Desire</h3>
-            <p class="face">Being pulled</p>
-            <p class="essence">See the current. Don't become it.</p>
-          </div>
+        <a class="tile reveal" href="way/04-desire.html">
+          <div class="tile-meta"><span class="tag">#IV</span><span class="label">The Bamboo Sea</span></div>
+          <div class="tile-thumb field-box field-orange"><div class="pic" style="--tilt:1.6deg"><div class="scene" data-scene="bamboo" data-particles="off" data-figure-scale=".75"></div></div></div>
+          <h2 class="tile-title">Desire</h2>
+          <p class="tile-sum">See the current. Don't become it.</p>
+          <p class="tile-face">Being pulled</p>
         </a>
-        <a class="panel" href="way/05-malice.html" data-num="V">
-          <div class="frame"><div class="scene" data-scene="ash" data-particles="off" data-figure-scale=".75"></div></div>
-          <div class="info">
-            <div class="num" aria-hidden="true">V</div>
-            <h3>Malice</h3>
-            <p class="face">Cruelty</p>
-            <p class="essence">Fight the cruelty. Don't inherit it.</p>
-          </div>
+        <a class="tile reveal" href="way/05-malice.html">
+          <div class="tile-meta"><span class="tag">#V</span><span class="label">Temple of Falling Ash</span></div>
+          <div class="tile-thumb field-box field-steel"><div class="pic" style="--tilt:-1.2deg"><div class="scene" data-scene="ash" data-particles="off" data-figure-scale=".75"></div></div></div>
+          <h2 class="tile-title">Malice</h2>
+          <p class="tile-sum">Fight the cruelty. Don't inherit it.</p>
+          <p class="tile-face">Cruelty</p>
         </a>
-        <a class="panel heart" href="way/06-the-lost-sword.html" data-num="VI">
-          <div class="frame"><div class="scene" data-scene="silence" data-particles="off" data-figure-scale=".5" data-figure-x=".42"></div><span class="badge">The heart</span></div>
-          <div class="info">
-            <div class="num" aria-hidden="true">VI</div>
-            <h3>The Lost Sword</h3>
-            <p class="face">Despair, the ghosts of yourself</p>
-            <p class="essence">No sword. Only the next breath.</p>
-          </div>
+        <a class="tile heart reveal" href="way/06-the-lost-sword.html">
+          <div class="tile-meta"><span class="tag">#VI</span><span class="label">A page of silence</span></div>
+          <div class="tile-thumb field-box field-linen"><div class="pic" style="--tilt:0.6deg"><div class="scene" data-scene="silence" data-particles="off" data-figure-scale=".5" data-figure-x=".42"></div></div><span class="badge sticker">The heart</span></div>
+          <h2 class="tile-title">The Lost Sword</h2>
+          <p class="tile-sum">No sword. Only the next breath.</p>
+          <p class="tile-face">Despair, the ghosts of yourself</p>
         </a>
-        <a class="panel" href="way/07-walk-on.html" data-num="VII">
-          <div class="frame"><div class="scene" data-scene="road" data-particles="off" data-figure-scale=".75"></div></div>
-          <div class="info">
-            <div class="num" aria-hidden="true">VII</div>
-            <h3>Walk On</h3>
-            <p class="face">Aku is still here</p>
-            <p class="essence">He is still here. So are you.</p>
-          </div>
+        <a class="tile reveal" href="way/07-walk-on.html">
+          <div class="tile-meta"><span class="tag">#VII</span><span class="label">All five, from the road</span></div>
+          <div class="tile-thumb field-box field-red"><div class="pic" style="--tilt:-1.8deg"><div class="scene" data-scene="road" data-particles="off" data-figure-scale=".75"></div></div></div>
+          <h2 class="tile-title">Walk On</h2>
+          <p class="tile-sum">He is still here. So are you.</p>
+          <p class="tile-face">Aku is still here</p>
         </a>
       </div>
-      <div class="road-line" aria-label="Stations"><span class="progress" aria-hidden="true"></span></div>
     </section>
 
-    <section class="ways-table wrap" aria-labelledby="index-title">
+    <section class="ways-table wrap field-pink" aria-labelledby="index-title">
       <p class="eyebrow" id="index-title">Index</p>
       <ol>
-        <li><a href="way/01-greed.html"><span class="n">I</span><span class="t">Greed</span><span class="c">Not taking</span><span class="s">Canyon of Old Bones</span></a></li>
-        <li><a href="way/02-fanaticism.html"><span class="n">II</span><span class="t">Fanaticism</span><span class="c">Staying with doubt</span><span class="s">The Neon Hive</span></a></li>
-        <li><a href="way/03-ignorance.html"><span class="n">III</span><span class="t">Ignorance</span><span class="c">Learning, even after fifty years</span><span class="s">Marsh of Whispers</span></a></li>
-        <li><a href="way/04-desire.html"><span class="n">IV</span><span class="t">Desire</span><span class="c">Seeing it without being dragged</span><span class="s">The Bamboo Sea</span></a></li>
-        <li><a href="way/05-malice.html"><span class="n">V</span><span class="t">Malice</span><span class="c">Not becoming what you fight</span><span class="s">Temple of Falling Ash</span></a></li>
-        <li><a href="way/06-the-lost-sword.html"><span class="n">VI</span><span class="t">The Lost Sword</span><span class="c">Sobering up: returning without force</span><span class="s">A page of silence</span></a></li>
-        <li><a href="way/07-walk-on.html"><span class="n">VII</span><span class="t">Walk On</span><span class="c">The next step</span><span class="s">All five, from the road</span></a></li>
+        <li><a href="way/01-greed.html"><span class="n">#I</span><span class="t">Greed</span><span class="c">Not taking</span><span class="s">Canyon of Old Bones</span></a></li>
+        <li><a href="way/02-fanaticism.html"><span class="n">#II</span><span class="t">Fanaticism</span><span class="c">Staying with doubt</span><span class="s">The Neon Hive</span></a></li>
+        <li><a href="way/03-ignorance.html"><span class="n">#III</span><span class="t">Ignorance</span><span class="c">Learning, even after fifty years</span><span class="s">Marsh of Whispers</span></a></li>
+        <li><a href="way/04-desire.html"><span class="n">#IV</span><span class="t">Desire</span><span class="c">Seeing it without being dragged</span><span class="s">The Bamboo Sea</span></a></li>
+        <li><a href="way/05-malice.html"><span class="n">#V</span><span class="t">Malice</span><span class="c">Not becoming what you fight</span><span class="s">Temple of Falling Ash</span></a></li>
+        <li><a href="way/06-the-lost-sword.html"><span class="n">#VI</span><span class="t">The Lost Sword</span><span class="c">Sobering up: returning without force</span><span class="s">A page of silence</span></a></li>
+        <li><a href="way/07-walk-on.html"><span class="n">#VII</span><span class="t">Walk On</span><span class="c">The next step</span><span class="s">All five, from the road</span></a></li>
       </ol>
     </section>
   </main>

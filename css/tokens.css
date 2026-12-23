@@ -1,46 +1,76 @@
-/* Walk On — design tokens. Taken from the games' own palette (game.js PAL / STAGES). */
+/* Walk On — design tokens. "Playful Visual Essay" (DESIGN-pudding.md):
+   white paper hub, saturated field colours behind pictures, chunky serif titles,
+   typewriter labels, a book serif for reading. */
 :root {
-  --ink: #0d0b10;
-  --ink-2: #1a1720;
-  --cream: #f3e6c8;
-  --cream-2: #eadbb8;
-  --cream-3: #dccba3;
-  --red: #c8323c;
-  --red-deep: #9e2530;
-  --gi: #3a4aa8;
-  --gi-dark: #28347e;
-  --navy: #232a5e;
-  --navy-dark: #191e46;
-  --skin: #eec9a0;
-  --under: #ece4d2;
-  --muted: #6a604f;
+  /* frame */
+  --ink: #141414;
+  --paper: #ffffff;
+  --cream: #fffcf3;
+  --linen: #fbf2eb;
+  --text-2: #6f6f6f;
+  --text-3: #acacac;
+  --outline: #515151;
+  --control: #dfd8d0;
+  --on-dark: #ffffff;
 
-  --f-display: 'Shojumaru', 'Oswald', serif;
-  --f-ui: 'Oswald', 'Arial Narrow', sans-serif;
-  --f-read: 'Noto Serif', Georgia, serif;
+  /* fields: one per picture, never two neighbours alike */
+  --field-green: #91c267;
+  --field-red: #b81c1d;
+  --field-blue: #3d43f1;
+  --field-mustard: #d49828;
+  --field-magenta: #df20df;
+  --field-purple: #984bab;
+  --field-yellow: #fbce51;
+  --field-pink: #f491fd;
+  --field-orange: #e58e31;
+  --field-steel: #4b80b6;
 
-  --fs-micro: 0.74rem;
-  --fs-ui: 0.95rem;
-  --fs-read: clamp(1.06rem, 0.98rem + 0.35vw, 1.22rem);
-  --fs-h2: clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
-  --fs-h1: clamp(2.4rem, 1.6rem + 3.6vw, 5rem);
-  --fs-hero: clamp(1.4rem, 0.9rem + 2.2vw, 2.7rem);
+  /* the Wanderer's own red, kept for sash-coloured accents */
+  --sash: #c8323c;
 
-  /* cinema: 56px bars on a 720px frame */
-  --bar: 7.8%;
+  /* type voices */
+  --f-display: 'Fraunces', 'Frank Ruhl Libre', Georgia, serif;
+  --f-read: 'Source Serif 4', 'Frank Ruhl Libre', Georgia, serif;
+  --f-ui: 'Public Sans', 'Heebo', Helvetica, Arial, sans-serif;
+  --f-mono: 'IBM Plex Mono', 'Heebo', 'Courier New', monospace;
 
-  --slow: 1600ms;
-  --ease: cubic-bezier(.25, .1, .2, 1);
+  --fs-tile: clamp(1.6rem, 1.3rem + 1vw, 1.875rem);   /* 30px */
+  --fs-title: clamp(2.6rem, 1.6rem + 4vw, 3.5rem);    /* 56px */
+  --fs-mega: clamp(3.4rem, 1.6rem + 8vw, 7.5rem);
+  --fs-read: 1.1875rem;                                /* 19px on 28px */
+  --lh-read: 1.75rem;
+  --fs-ui: 1.0625rem;                                  /* 17px */
+  --fs-ui-s: .9375rem;                                 /* 15px */
+  --fs-label: .875rem;                                 /* 14px */
+  --fs-mono: .8125rem;                                 /* 13px */
 
-  --measure: 34rem;
-  --nav-h: 64px;
+  /* space */
+  --xs: 4px; --sm: 8px; --md: 16px; --lg: 32px; --xl: 64px;
+  --gutter: clamp(1.25rem, 6vw, 90px);
+  --content: 1250px;
+  --gap: 32px;
+  --story-col: 500px;
+
+  --r-sm: 4px;
+  --r-full: 9999px;
+
+  /* motion (proposed, not measured) */
+  --t-state: 150ms ease-out;
+  --t-step: 500ms ease-in-out;
+  --t-enter: 300ms ease-out;
+
+  --nav-h: 72px;
 }
 
-/* stage palettes: sky bands + layer colours (from STAGES in the games) */
-[data-palette="bamboo"] { --sky1:#f8e2a8; --sky2:#f2a868; --sky3:#d8644e; --far1:#cf8a72; --far2:#a4606a; --mid:#6b8a52; --mid2:#56743f; --near:#2f4a30; --ground:#3a2c2a; --sun:#fff4d4; --accent:#d8644e; }
-[data-palette="canyon"] { --sky1:#fcedb4; --sky2:#f6b856; --sky3:#e07a3c; --far1:#eaa874; --far2:#cf814f; --mid:#b5562f; --mid2:#97452a; --near:#6e2f1d; --ground:#6b3220; --sun:#fff8de; --accent:#e07a3c; }
-[data-palette="neon"]   { --sky1:#2a1a55; --sky2:#45277a; --sky3:#82357f; --far1:#3f2d72; --far2:#2e215c; --mid:#22184a; --mid2:#1a123a; --near:#120c26; --ground:#160f28; --sun:#f4dcff; --accent:#ff3e8a; }
-[data-palette="marsh"]  { --sky1:#dcebd2; --sky2:#a6cdb8; --sky3:#61998f; --far1:#89b4a2; --far2:#668f82; --mid:#416b60; --mid2:#365a50; --near:#22413a; --ground:#2a3b33; --sun:#f6fbea; --accent:#61998f; }
-[data-palette="ash"]    { --sky1:#f1f3f7; --sky2:#c9d1e2; --sky3:#8b98ba; --far1:#a7b2ca; --far2:#7d88a8; --mid:#4f5672; --mid2:#3e4460; --near:#2a2e44; --ground:#e3e9f2; --sun:#ffffff; --accent:#7a2a2e; }
-[data-palette="silence"]{ --sky1:#f3e6c8; --sky2:#efe0bf; --sky3:#eadbb8; --far1:#e2d1ab; --far2:#d9c69e; --mid:#0d0b10; --mid2:#0d0b10; --near:#0d0b10; --ground:#efe0bf; --sun:#f8eed6; --accent:#0d0b10; }
-[data-palette="dusk"]   { --sky1:#f6d58e; --sky2:#ee9a5a; --sky3:#c8323c; --far1:#a8455a; --far2:#6e2f4a; --mid:#3b1f3a; --mid2:#2c1830; --near:#1c1222; --ground:#120c16; --sun:#fff1cf; --accent:#c8323c; }
+/* one field colour per picture */
+.field-green   { --field: var(--field-green); }
+.field-red     { --field: var(--field-red); }
+.field-blue    { --field: var(--field-blue); }
+.field-mustard { --field: var(--field-mustard); }
+.field-magenta { --field: var(--field-magenta); }
+.field-purple  { --field: var(--field-purple); }
+.field-yellow  { --field: var(--field-yellow); }
+.field-pink    { --field: var(--field-pink); }
+.field-orange  { --field: var(--field-orange); }
+.field-steel   { --field: var(--field-steel); }
+.field-linen   { --field: var(--linen); }
