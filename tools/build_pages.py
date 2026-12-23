@@ -3,8 +3,8 @@ import os, sys, html
 
 OUT = sys.argv[1]
 
-FONTS = "https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Oswald:wght@400;600&family=Shojumaru&display=swap"
-ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0b10'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c8323c'/%3E%3C/svg%3E"
+FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700..900;1,9..144,900&family=IBM+Plex+Mono:wght@400;700&family=Public+Sans:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap"
+ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fbce51'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23c8323c' stroke='%23141414' stroke-width='2.5'/%3E%3C/svg%3E"
 
 
 def page(path, title, desc, page_key, root, body, body_class=""):
@@ -16,7 +16,7 @@ def page(path, title, desc, page_key, root, body, body_class=""):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{html.escape(desc)}">
-  <meta name="theme-color" content="#0d0b10">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="{ICON}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +51,9 @@ def paras(text, extra=""):
 
 
 # ---------------------------------------------------------------- chapters
+FIELD = {"canyon": "mustard", "neon": "blue", "marsh": "green", "bamboo": "orange", "ash": "steel",
+         "silence": "linen", "road": "red", "dusk": "pink"}
+TILT = ["-1.5deg", "1.2deg", "-0.8deg", "1.6deg", "-1.2deg", "0.6deg", "-1.8deg"]
 STAGE_NAMES = {
     "canyon": ("Canyon of Old Bones", "II"),
     "neon": ("The Neon Hive", "III"),
@@ -254,7 +257,7 @@ for i, c in enumerate(CH):
         sname, snum = STAGE_NAMES[c["scene"]]
         bar = f'<p class="sub" style="margin:0">Chapter {c["n"]} <b>·</b> {sname}</p>'
         stage_block = (f'<a class="matched" href="{root}dojo/wandering-blade.html"><small>Play the matching stage</small>'
-                       f'<strong>{sname}</strong><p>Chapter {snum} of The Wandering Blade.</p><span class="play">Play The Wandering Blade →</span></a>')
+                       f'<strong>{sname}</strong><p>Chapter {snum} of The Wandering Blade.</p><span class="play btn">Play The Wandering Blade <span class="arrow" aria-hidden="true">→</span></span></a>')
     elif quiet:
         bar = f'<p class="sub" style="margin:0">Chapter {c["n"]} <b>·</b> no landscape</p>'
         stage_block = ('<div class="matched"><small>Matching stage</small><strong>None</strong>'
@@ -262,7 +265,7 @@ for i, c in enumerate(CH):
     else:
         bar = f'<p class="sub" style="margin:0">Chapter {c["n"]} <b>·</b> all five lands, seen from the road</p>'
         stage_block = (f'<a class="matched" href="{root}dojo.html"><small>Play every stage</small>'
-                       f'<strong>The Dojo</strong><p>Three trials of the same Wanderer.</p><span class="play">Enter the Dojo →</span></a>')
+                       f'<strong>The Dojo</strong><p>Three trials of the same Wanderer.</p><span class="play btn">Enter the Dojo <span class="arrow" aria-hidden="true">→</span></span></a>')
 
     if i + 1 < len(CH):
         nx = CH[i + 1]
@@ -277,44 +280,50 @@ for i, c in enumerate(CH):
         c["scene"], f'{STAGE_NAMES.get(c["scene"], ("",))[0]}: flat-colour landscape, the Wanderer small, walking.')
 
     silence = '\n        <div class="silence" aria-hidden="true"></div>' if quiet else ""
-    body = f"""  <main id="main">
-    <section class="hero chapter-hero" aria-label="Establishing shot">
-      <div class="scene" data-scene="{c['scene']}" data-label="{label}"{' data-figure-x=".3"' if quiet else ''}></div>
-      <div class="hero-bar">{bar}</div>
-    </section>
-
-    <header class="chapter-head wrap">
-      <div class="numeral reveal" aria-hidden="true">{c['n']}</div>
-      <h1 class="reveal d1"><span class="sr-only">Chapter {c['n']}: </span>{c['title']}</h1>
+    body = f"""  <main id="main" class="story field-{FIELD[c['scene']]}">
+    <header class="story-head wrap">
+      <div class="story-meta reveal"><span class="tag">#{c['n']}</span><span class="draft">Draft text</span></div>
+      <h1 class="story-title reveal d1"><span class="sr-only">Chapter {c['n']}: </span>{c['title']}</h1>
       <p class="face reveal d2">The face of Aku: {c['face'].lower() if not c['face'].startswith('Aku') else c['face']}</p>
-      <span class="draft reveal d3">Draft text</span>
     </header>
 
-    <article class="prose" aria-label="{c['title']}">{silence}
-      <section>
-        <h2>The encounter</h2>
+    <div class="split">
+      <figure class="stage-panel" aria-label="Establishing shot">
+        <div class="stage-field field-box" data-step="0">
+          <div class="pic"><div class="scene" data-scene="{c['scene']}" data-label="{label}"{' data-figure-x=".3"' if quiet else ''}></div></div>
+          <button class="pause" type="button" data-pause aria-pressed="false"><span class="label">Pause</span></button>
+        </div>
+        <figcaption class="stage-cap">{bar}<span class="step-name" aria-hidden="true">The encounter</span></figcaption>
+      </figure>
+
+      <div class="story-col">
+        <article class="prose" aria-label="{c['title']}">{silence}
+          <section data-step="0" data-step-name="The encounter">
+            <h2>The encounter</h2>
           {paras(c['encounter'])}
-      </section>
-      <section>
-        <h2>The face</h2>
+          </section>
+          <section data-step="1" data-step-name="The face">
+            <h2>The face</h2>
           {paras(c['face_text'])}
-      </section>
-    </article>
+          </section>
+        </article>
 
-    <blockquote class="cut"><p>{c['cut']}</p></blockquote>
+        <blockquote class="cut" data-step="2" data-step-name="The face"><p>{c['cut']}</p></blockquote>
 
-    <article class="prose" aria-label="The choice">
-      <section>
-        <h2>The choice: {c['choice'].split(':')[0].lower()}</h2>
+        <article class="prose" aria-label="The choice">
+          <section data-step="3" data-step-name="The choice">
+            <h2>The choice: {c['choice'].split(':')[0].lower()}</h2>
           {paras(c['choice_text'])}
-      </section>{silence}
-    </article>
+          </section>{silence}
+        </article>
 
-    <aside class="carry" aria-label="One line to carry">
-      <div class="rule reveal"></div>
-      <p class="eyebrow reveal">One line to carry</p>
-      <p class="line reveal d1">{c['carry']}</p>
-    </aside>
+        <aside class="carry" aria-label="One line to carry" data-step="4" data-step-name="One line to carry">
+          <div class="rule reveal"></div>
+          <p class="eyebrow reveal">One line to carry</p>
+          <p class="line reveal d1">{c['carry']}</p>
+        </aside>
+      </div>
+    </div>
 
     <nav class="next" aria-label="Continue">
       {walk}
@@ -323,47 +332,39 @@ for i, c in enumerate(CH):
   </main>"""
     page(f"way/{c['slug']}.html", f"{c['n']}. {c['title']} — Walk On",
          f"Chapter {c['n']} of The Way: {c['title']}. {c['essence']}", "way", root, body,
-         "quiet" if quiet else "")
+         "story-page quiet" if quiet else "story-page")
 
 # ---------------------------------------------------------------- The Way
-panels = []
+tiles = []
 rows = []
-for c in CH:
+for i, c in enumerate(CH):
     heart = c["scene"] == "silence"
-    badge = '<span class="badge">The heart</span>' if heart else ""
+    badge = '<span class="badge sticker">The heart</span>' if heart else ""
     extra = ' data-figure-x=".42"' if c["scene"] in ("silence",) else ""
-    panels.append(f"""        <a class="panel{' heart' if heart else ''}" href="way/{c['slug']}.html" data-num="{c['n']}">
-          <div class="frame"><div class="scene" data-scene="{c['scene']}" data-particles="off" data-figure-scale="{'.5' if heart else '.75'}"{extra}></div>{badge}</div>
-          <div class="info">
-            <div class="num" aria-hidden="true">{c['n']}</div>
-            <h3>{c['title']}</h3>
-            <p class="face">{c['face']}</p>
-            <p class="essence">{c['essence']}</p>
-          </div>
-        </a>""")
     stage = STAGE_NAMES.get(c["scene"], ("A page of silence" if heart else "All five, from the road",))[0]
-    rows.append(f"""        <li><a href="way/{c['slug']}.html"><span class="n">{c['n']}</span><span class="t">{c['title']}</span><span class="c">{c['choice']}</span><span class="s">{stage}</span></a></li>""")
+    tiles.append(f"""        <a class="tile{' heart' if heart else ''} reveal" href="way/{c['slug']}.html">
+          <div class="tile-meta"><span class="tag">#{c['n']}</span><span class="label">{stage}</span></div>
+          <div class="tile-thumb field-box field-{FIELD[c['scene']]}"><div class="pic" style="--tilt:{TILT[i % len(TILT)]}"><div class="scene" data-scene="{c['scene']}" data-particles="off" data-figure-scale="{'.5' if heart else '.75'}"{extra}></div></div>{badge}</div>
+          <h2 class="tile-title">{c['title']}</h2>
+          <p class="tile-sum">{c['essence']}</p>
+          <p class="tile-face">{c['face']}</p>
+        </a>""")
+    rows.append(f"""        <li><a href="way/{c['slug']}.html"><span class="n">#{c['n']}</span><span class="t">{c['title']}</span><span class="c">{c['choice']}</span><span class="s">{stage}</span></a></li>""")
 
 way_body = f"""  <main id="main">
-    <section class="intro wrap">
+    <section class="intro wrap field-yellow">
       <p class="eyebrow reveal">A manifesto in seven episodes</p>
       <h1 class="display reveal d1">The Way</h1>
       <p class="lede reveal d2">Not rules. Encounters. Each chapter meets one face of Aku, and the choice the Wanderer makes in front of it. It ends with the fall and the return, which is the heart of the whole thing. Read in order, or don't.</p>
     </section>
 
-    <div class="road-controls">
-      <p class="road-hint">Drag, scroll or use the arrows</p>
-      <button type="button" data-road="prev" aria-label="Previous chapter">←</button>
-      <button type="button" data-road="next" aria-label="Next chapter">→</button>
-    </div>
-    <section class="road-wrap" aria-label="The chapters, laid out as a road">
-      <div class="road-strip" tabindex="0" aria-label="Chapters. Use left and right arrow keys to walk the road.">
-{chr(10).join(panels)}
+    <section class="hub-grid wrap" aria-label="The chapters">
+      <div class="grid">
+{chr(10).join(tiles)}
       </div>
-      <div class="road-line" aria-label="Stations"><span class="progress" aria-hidden="true"></span></div>
     </section>
 
-    <section class="ways-table wrap" aria-labelledby="index-title">
+    <section class="ways-table wrap field-pink" aria-labelledby="index-title">
       <p class="eyebrow" id="index-title">Index</p>
       <ol>
 {chr(10).join(rows)}
@@ -383,7 +384,7 @@ CONTROLS = {
 }
 GAMES = [
     dict(slug="wandering-blade", folder="wandering-blade", title="The Wandering Blade", trial="Trial I · the one who walks",
-         scene="bamboo", controls="walk", cls="",
+         scene="bamboo", controls="walk", cls="", field="yellow", num="1",
          premise="Walk five lands as the Wanderer. Slash, block, slow time, and free the caged villagers.",
          ending="“the wanderer walks on”",
          way="The path, one encounter at a time.",
@@ -393,7 +394,7 @@ The game never asks you to destroy the source. It asks you to get through this e
 
 When it ends, the last screen does not tell you that you won. It tells you that the wanderer walks on."""),
     dict(slug="hunted-blade", folder="hunted-blade", title="The Hunted Blade", trial="Trial II · the one who is hunted",
-         scene="neon", controls="hunt", cls="",
+         scene="neon", controls="hunt", cls="", field="pink", num="2",
          premise="Switch sides. Play the hunters, and chase the Wanderer through the same five lands.",
          ending="“the Wanderer walks on, unbothered”",
          way="Evil never catches him, and never stops coming.",
@@ -403,7 +404,7 @@ You will lose. Not because he is stronger, but because evil can only chase. It n
 
 Notice how it feels to be the thing that keeps coming. Then notice him, at the end, unbothered."""),
     dict(slug="hunted-blade-mad", folder="hunted-blade-mad", title="The Hunted Blade: MAD Edition", trial="Trial III · the one who goes mad",
-         scene="canyon", controls="hunt", cls=" mad",
+         scene="canyon", controls="hunt", cls=" mad", field="purple", num="3",
          premise="The same hunt, but the rules keep changing under your feet. Comic chaos.",
          ending="“the Wanderer walks on, sipping tea”",
          way="Equanimity inside the madness.",
@@ -418,25 +419,25 @@ cards = []
 for g in GAMES:
     dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in CONTROLS[g["controls"]][:5])
     cards.append(f"""      <article class="trial{g['cls']} reveal">
-        <div class="frame"><div class="scene" data-scene="{g['scene']}" data-seed="{g['slug']}" data-figure-scale=".8"></div></div>
-        <div class="body">
-          <p class="which">{g['trial']}</p>
-          <h2>{g['title']}</h2>
-          <p class="premise-line">{g['premise']}</p>
-          <dl>{dl}</dl>
-          <p class="ending">{g['ending']}</p>
-          <a class="btn" href="dojo/{g['slug']}.html">Play <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> {g['title']}</span></a>
-        </div>
+        <div class="tile-meta"><span class="tag">#{g['num']}</span><span class="label">{g['trial']}</span></div>
+        <div class="tile-thumb field-box field-{g['field']}"><div class="pic pic-wide"><div class="scene" data-scene="{g['scene']}" data-seed="{g['slug']}" data-figure-scale=".8"></div></div></div>
+        <h2 class="display">{g['title']}</h2>
+        <p class="premise-line">{g['premise']}</p>
+        <dl>{dl}</dl>
+        <p class="ending">{g['ending']}</p>
+        <a class="btn" href="dojo/{g['slug']}.html">Play <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> {g['title']}</span></a>
       </article>""")
 
 dojo_body = f"""  <main id="main">
-    <section class="intro wrap">
+    <section class="intro wrap field-pink">
       <p class="eyebrow reveal">Three trials of the same Wanderer</p>
       <h1 class="display reveal d1">The Dojo</h1>
       <p class="lede reveal d2">The one who walks. The one who is hunted. The one who goes mad. Three games, one world, one ending: he walks on.</p>
     </section>
-    <section class="trials wrap" aria-label="The three games">
+    <section class="hub-grid wrap" aria-label="The three games">
+      <div class="grid">
 {chr(10).join(cards)}
+      </div>
     </section>
   </main>"""
 page("dojo.html", "The Dojo — Walk On", "Three games, three trials of the same Wanderer.", "dojo", "", dojo_body)
@@ -444,15 +445,17 @@ page("dojo.html", "The Dojo — Walk On", "Three games, three trials of the same
 for g in GAMES:
     root = "../"
     rows = "".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in CONTROLS[g["controls"]])
-    body = f"""  <main id="main">
-    <div class="game-top">
+    body = f"""  <main id="main" class="field-{g['field']}">
+    <div class="game-top wrap">
       <a href="{root}dojo.html">← The Dojo</a>
-      <h1>{g['title']}</h1>
-      <button class="fs" type="button" data-fullscreen>Full screen</button>
+      <h1 class="display">{g['title']}</h1>
+      <button class="fs btn" type="button" data-fullscreen>Full screen</button>
     </div>
-    <div class="stage">
-      <span class="loading">Entering the dojo…</span>
-      <iframe src="{root}games/{g['folder']}/index.html" title="{g['title']}, playable game" allow="fullscreen; autoplay" allowfullscreen></iframe>
+    <div class="game-band field-box">
+      <div class="stage">
+        <span class="loading">Entering the dojo…</span>
+        <iframe src="{root}games/{g['folder']}/index.html" title="{g['title']}, playable game" allow="fullscreen; autoplay" allowfullscreen></iframe>
+      </div>
     </div>
     <section class="game-notes wrap">
       <div>
@@ -469,15 +472,17 @@ for g in GAMES:
     page(f"dojo/{g['slug']}.html", f"{g['title']} — Walk On", f"{g['title']}: {g['premise']}", "dojo", root, body, "game-page")
 
 # ---------------------------------------------------------------- About
-about_body = """  <main id="main" class="about">
-    <section class="hero about-hero" aria-label="The Wanderer, small, on a road at dusk">
-      <div class="scene" data-scene="dusk" data-figure-x=".55" data-figure-scale=".6" data-seed="about"></div>
-      <div class="hero-bar"><p class="sub" style="margin:0">About <b>·</b> the Wanderer and Shai</p></div>
-    </section>
-    <header class="chapter-head wrap">
-      <h1 class="reveal">Who walks here</h1>
-      <span class="draft reveal d1">Draft text</span>
+about_body = """  <main id="main" class="about field-pink">
+    <header class="story-head about-col">
+      <div class="story-meta reveal"><span class="draft">Draft text</span></div>
+      <h1 class="story-title reveal d1">Who walks here</h1>
+      <p class="face reveal d2">About · the Wanderer and Shai</p>
     </header>
+    <div class="about-col">
+      <figure class="tile-thumb field-box" style="margin:0 0 2.5rem" aria-label="The Wanderer, small, on a road at dusk">
+        <div class="pic" style="--tilt:-1deg"><div class="scene" data-scene="dusk" data-figure-x=".55" data-figure-scale=".6" data-seed="about"></div></div>
+        <button class="pause" type="button" data-pause aria-pressed="false"><span class="label">Pause</span></button>
+      </figure>
     <article class="prose">
       <p class="reveal">I'm Shai. I write, I read slowly, I play the piano, and I write code. Somewhere along the way I noticed I had been reading a cartoon as a philosophy for most of my life.</p>
       <p class="reveal">The cartoon is <em>Samurai Jack</em>: a man thrown into a future ruled by an evil he cannot get rid of. Every episode he meets it again, in a new shape. I watched it as a boy for the fights. I watch it now as a description of a life.</p>
@@ -488,8 +493,9 @@ about_body = """  <main id="main" class="about">
       <p class="reveal">Nothing here is drawn from the show. No characters, no quotes. Only the idea, in my own words, and a world I made to carry it.</p>
       <p class="signature reveal">— Shai</p>
     </article>
+    </div>
     <div class="silence" aria-hidden="true"></div>
   </main>"""
-page("about.html", "About — Walk On", "Who made this and why: a writer, pianist and developer who finds a philosophy in a cartoon.", "about", "", about_body)
+page("about.html", "About — Walk On", "Who made this and why: a writer, pianist and developer who finds a philosophy in a cartoon.", "about", "", about_body, "story-page")
 
 print("ok")
