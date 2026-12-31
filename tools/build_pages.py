@@ -265,7 +265,7 @@ for i, c in enumerate(CH):
     else:
         bar = f'<p class="sub" style="margin:0">Chapter {c["n"]} <b>·</b> all five lands, seen from the road</p>'
         stage_block = (f'<a class="matched" href="{root}dojo.html"><small>Play every stage</small>'
-                       f'<strong>The Dojo</strong><p>Three trials of the same Wanderer.</p><span class="play btn">Enter the Dojo <span class="arrow" aria-hidden="true">→</span></span></a>')
+                       f'<strong>The Dojo</strong><p>Four trials in the Wanderer’s world.</p><span class="play btn">Enter the Dojo <span class="arrow" aria-hidden="true">→</span></span></a>')
 
     if i + 1 < len(CH):
         nx = CH[i + 1]
@@ -381,6 +381,8 @@ CONTROLS = {
     "hunt": [("Move", "<kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd>"), ("Jump", "<kbd>W</kbd> <kbd>↑</kbd> <kbd>Space</kbd>"),
              ("Attack", "<kbd>J</kbd> or <kbd>X</kbd>"), ("Shoot", "<kbd>K</kbd> or <kbd>C</kbd>"),
              ("Special", "<kbd>Shift</kbd> or <kbd>L</kbd>"), ("Pause / mute", "<kbd>P</kbd> <kbd>Esc</kbd> / <kbd>M</kbd>")],
+    "wake": [("Move, if there's a gap", "<kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>"), ("Fire", "<kbd>Space</kbd>"),
+             ("Wake the sleeper you touch", "<kbd>E</kbd>"), ("Pause", "<kbd>P</kbd>"), ("Sound", "<kbd>M</kbd>")],
 }
 GAMES = [
     dict(slug="wandering-blade", folder="wandering-blade", title="The Wandering Blade", trial="Trial I · the one who walks",
@@ -413,6 +415,16 @@ Notice how it feels to be the thing that keeps coming. Then notice him, at the e
 Chaos is loud, and funny, and exhausting. In the middle of it, someone is calmly drinking tea.
 
 Equanimity is not the absence of madness. It is a quiet place inside it."""),
+    dict(slug="wakeling", folder="wakeling", title="Wakeling", trial="Trial IV · the one who wakes",
+         scene="marsh", controls="wake", cls="", field="steel", num="4",
+         premise="Aku's river carries the people of the five lands, asleep in their boats. One of them has woken up. You. Fire on him from inside the crowd, and don't let him find out which one you are.",
+         ending="“the sun comes up, and you walk on”",
+         way="Awake among the sleepers.",
+         note="""Every night Aku rises out of the river wearing one more face: greed, fanaticism, ignorance, desire, malice. The last face is despair, and it looks like yours.
+
+You can't fight him from outside the crowd. You are one of the sleepers, and the sleepers are your cover. Fire too fast, follow him too closely or drift out of line, and his eye opens. Wake the ones beside you when you can. They won't give you away.
+
+He never dies. Each night he sinks and comes back. What you win is not his end. It is the morning, and the fact that he didn't get to decide who you are."""),
 ]
 
 cards = []
@@ -430,17 +442,17 @@ for g in GAMES:
 
 dojo_body = f"""  <main id="main">
     <section class="intro wrap field-pink">
-      <p class="eyebrow reveal">Three trials of the same Wanderer</p>
+      <p class="eyebrow reveal">Four trials in the same world</p>
       <h1 class="display reveal d1">The Dojo</h1>
-      <p class="lede reveal d2">The one who walks. The one who is hunted. The one who goes mad. Three games, one world, one ending: he walks on.</p>
+      <p class="lede reveal d2">The one who walks. The one who is hunted. The one who goes mad. The one who wakes. Four games, one world, one ending: walk on.</p>
     </section>
-    <section class="hub-grid wrap" aria-label="The three games">
-      <div class="grid">
+    <section class="hub-grid wrap" aria-label="The four games">
+      <div class="grid two">
 {chr(10).join(cards)}
       </div>
     </section>
   </main>"""
-page("dojo.html", "The Dojo — Walk On", "Three games, three trials of the same Wanderer.", "dojo", "", dojo_body)
+page("dojo.html", "The Dojo — Walk On", "Four games, four trials in the Wanderer's world.", "dojo", "", dojo_body)
 
 for g in GAMES:
     root = "../"

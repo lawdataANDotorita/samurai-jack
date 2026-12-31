@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Wakeling</title>
+<meta name="claude:search" content="Wakeling is an arcade action game, an inverted fixed shooter. You are the one sleeper who has woken in a drifting fleet of boats carrying the people of the five lands of Walk On (the Water Girl, the Ferryman, the Lamplighter, the Host, the Bell Keeper) and must get through Aku's night without raising his suspicion. In each of six levels, from midnight to sunrise, Aku puts on one more face: greed, fanaticism, ignorance, desire, malice, despair. Flat-colour figures over a mirror river in WebGL. Keyboard and touch.">
+<meta name="description" content="The people of the five lands drift down Aku's river, asleep. One has just opened their eyes. It's you. Get through his night before he works out which one you are.">
+<meta name="theme-color" content="#040817">
+<meta property="og:title" content="Wakeling">
+<meta property="og:description" content="One sleeper in the fleet has woken up. Don't let Aku find out which.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Wakeling game"></canvas>
+<div id="hud" hidden>
+  <div class="hud-l"><div id="score">0</div><div id="lvl"></div></div>
+  <div class="hud-c">
+    <svg id="boss" viewBox="0 0 640 74" role="img" aria-label="Aku's strength and suspicion">
+      <defs><clipPath id="lidclip"><path id="lidpath"/></clipPath>
+      <linearGradient id="hp" x1="0" x2="1"><stop offset="0" stop-color="#ff7a3c"/><stop offset=".5" stop-color="#ff3a22"/><stop offset="1" stop-color="#ff7a3c"/></linearGradient></defs>
+      <path class="track" d="M262 33 C200 33 120 22 22 30 C120 37 200 42 262 41Z M378 33 C440 33 520 22 618 30 C520 37 440 42 378 41Z"/>
+      <g id="hpbar"><path fill="url(#hp)" d="M262 33 C200 33 120 22 22 30 C120 37 200 42 262 41Z M378 33 C440 33 520 22 618 30 C520 37 440 42 378 41Z"/></g>
+      <path class="frame" d="M262 31 C200 31 118 19 14 30 C118 40 200 44 262 43 M378 31 C440 31 522 19 626 30 C522 40 440 44 378 43 M250 46 C214 52 196 66 214 68 C226 68 226 58 216 59 M390 46 C426 52 444 66 426 68 C414 68 414 58 424 59"/>
+      <g clip-path="url(#lidclip)"><rect x="262" y="0" width="116" height="74" fill="#e9dcc2"/><g id="iris"><circle cx="320" cy="37" r="20" fill="#c8641e" id="irisc"/><circle cx="320" cy="37" r="20" fill="none" stroke="#3a1206" stroke-width="2.5"/><circle cx="320" cy="37" r="8.5" fill="#0a0408"/><circle cx="313" cy="30" r="4" fill="#fff"/></g></g>
+      <path class="lid" id="lidtop"/><path class="lid" id="lidbot"/><path class="lash" d="M272 53 l-9 8 M294 62 l-5 10 M320 65 v10 M346 62 l5 10 M368 53 l9 8"/>
+    </svg>
+  </div>
+  <div class="hud-r"><div id="hull" aria-label="Hull"></div><div id="wakes"></div>
+    <div class="btns"><button id="mute" aria-label="Sound"></button><button id="pause" aria-label="Pause"></button></div></div>
+</div>
+<div id="why" role="status"></div>
+<div id="hint" role="status"></div>
+<div id="shout"></div>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="bwake" hidden>Wake</button><button id="bfire" aria-label="Fire"><svg viewBox="0 0 60 60"><path d="M30 6C42 20 44 34 30 54 16 34 18 20 30 6Z"/></svg></button></div>
+<main id="screen"></main>
+<script src="game.js"></script>
+</body>
+</html>
